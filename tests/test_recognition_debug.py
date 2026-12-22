@@ -94,6 +94,23 @@ class CatalogAndTargetTests(unittest.TestCase):
         self.assertEqual(debug.format_threshold(0.75), "0.75")
         self.assertEqual(debug.format_threshold(None), "")
 
+    def test_packaged_layout_uses_resource_directory(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        root = Path(temp.name)
+        pipeline = root / "resource" / "base" / "pipeline" / "打包示例.json"
+        pipeline.parent.mkdir(parents=True)
+        pipeline.write_text(json.dumps({
+            "打包节点": {"recognition": {"type": "TemplateMatch", "param": {
+                "template": "missing.png", "threshold": 0.8}}},
+        }, ensure_ascii=False), "utf-8")
+        self.assertEqual(debug.resource_root(root), root / "resource")
+        catalog = debug.build_catalog(root, "cn")
+        self.assertEqual(catalog["打包节点"].pipeline, "打包示例")
+        self.assertEqual(catalog["打包节点"].recognition_type, "TemplateMatch")
+        # 源码仓库仍优先使用 assets/resource
+        self.assertEqual(debug.resource_root(ROOT), ROOT / "assets" / "resource")
+
 
 class CollectImagesTests(unittest.TestCase):
     def setUp(self):

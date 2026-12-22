@@ -43,6 +43,15 @@ def project_root() -> Path:
     return run_observer.project_root()
 
 
+def resource_root(root: str | Path) -> Path:
+    """资源目录：源码仓库为 assets/resource，打包版为根目录 resource。"""
+    base = Path(root)
+    for candidate in (base / "assets" / "resource", base / "resource"):
+        if candidate.is_dir():
+            return candidate
+    return base / "assets" / "resource"
+
+
 def split_tokens(value) -> list[str]:
     """把逗号/分号/换行分隔的文本拆成去重前的 token 列表。"""
     if value is None:
@@ -116,7 +125,7 @@ def build_catalog(root: str | Path, region: str = "cn") -> dict[str, PipelineNod
         layers.append(region)
     catalog: dict[str, PipelineNode] = {}
     for layer in layers:
-        folder = root / "assets" / "resource" / layer / "pipeline"
+        folder = resource_root(root) / layer / "pipeline"
         if not folder.is_dir():
             continue
         for path in sorted(folder.glob("*.json")):
@@ -478,7 +487,7 @@ class OfflineRecognizer:
         resource.use_cpu()
         layers = ["base"] + ([region] if region and region != "base" else [])
         for layer in layers:
-            bundle = self.root / "assets" / "resource" / layer
+            bundle = resource_root(self.root) / layer
             if not bundle.is_dir():
                 raise DebugError(f"资源目录不存在：{bundle}")
             job = resource.post_bundle(bundle).wait()
@@ -738,7 +747,7 @@ def run_debug(root: str | Path | None = None, images: Iterable[str] = (), *,
 
     catalog = build_catalog(root, region)
     if not catalog:
-        raise DebugError(f"未找到任何 pipeline 配置：{root / 'assets' / 'resource'}")
+        raise DebugError(f"未找到任何 pipeline 配置：{resource_root(root)}")
 
     node_tokens = split_tokens(nodes)
     pipeline_tokens = split_tokens(pipelines)

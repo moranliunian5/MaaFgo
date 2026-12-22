@@ -312,6 +312,12 @@ def install_resource():
         json.dump(interface, f, ensure_ascii=False, indent=4)
 
 
+PACKAGED_TOOLS = (
+    "recognition_debug.py", "run_report.py", "weekly_plan.py",
+    "config_backup.py", "event_planner.py", "servant_plan.py",
+)
+
+
 def install_chores():
     for file in ["README.md", "LICENSE", "打开编队编辑器.cmd"]:
         if (working_dir / file).exists():
@@ -365,6 +371,16 @@ def install_bbcdll():
         )
 
 
+def install_tools():
+    """复制 PC 端功能 CLI；离线截图调试动作会在打包版中调用 tools/recognition_debug.py。"""
+    target = install_path / "tools"
+    for name in PACKAGED_TOOLS:
+        source = working_dir / "tools" / name
+        if source.is_file():
+            target.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(source, target / name)
+
+
 if __name__ == "__main__":
     install_deps()
     install_python()
@@ -372,6 +388,7 @@ if __name__ == "__main__":
     install_chores()
     install_agent()
     install_bbcdll()  # 复制 bbcdll 目录（MaaFgo 特有）
+    install_tools()
     validate_editor_bundle(install_path, packaged=True)
 
     print(f"Install MXU to {install_path} successfully.")
