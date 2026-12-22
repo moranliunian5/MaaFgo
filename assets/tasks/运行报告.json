@@ -1,0 +1,13 @@
+{
+    "task": [
+        {
+            "name": "运行报告",
+            "label": "📊 运行报告",
+            "description": "在浏览器中打开 PC 端任务运行历史、成功率与失败现场汇总（config/Reports/report.html）。只读取本地记录，不操作游戏。",
+            "entry": "运行报告",
+            "group": [
+                "其他"
+            ]
+        }
+    ]
+}

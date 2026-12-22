@@ -1,0 +1,16 @@
+{
+    "task": [
+        {
+            "name": "配置备份与恢复",
+            "label": "💾 配置备份与恢复",
+            "description": "将方案（config/Battle）、编辑器草稿与收藏（config/BattleEditor，排除旧备份和缓存）、库存（config/Inventory）打包为 config/Backups 下的 zip；或恢复最近一次备份（恢复前会自动再备份当前配置，不删除备份后新增的文件）。不包含 API Key、Webhook、日志和运行报告。仅 PC 端可用。",
+            "entry": "配置备份",
+            "option": [
+                "配置备份-操作"
+            ],
+            "group": [
+                "其他"
+            ]
+        }
+    ]
+}

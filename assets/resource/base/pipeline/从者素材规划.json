@@ -1,0 +1,21 @@
+{
+    "从者素材规划": {
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "servant_plan"
+            }
+        },
+        "next": []
+    },
+    "从者素材规划-配置": {
+        "attach": {
+            "region": "CN",
+            "servant": "",
+            "ascension": 4,
+            "skills": "10",
+            "append": "1,1,1",
+            "refresh": false
+        }
+    }
+}

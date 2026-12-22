@@ -1,0 +1,145 @@
+{
+    "option": {
+        "从者规划-服务器": {
+            "type": "select",
+            "label": "服务器",
+            "description": "选择读取哪套从者/素材数据；国服与日服进度可能不同，名称与素材需求以对应区服为准。",
+            "default_case": "CN",
+            "cases": [
+                {
+                    "name": "CN",
+                    "label": "国服（CN）",
+                    "pipeline_override": {
+                        "从者素材规划-配置": {
+                            "attach": {
+                                "region": "CN"
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "JP",
+                    "label": "日服（JP）",
+                    "pipeline_override": {
+                        "从者素材规划-配置": {
+                            "attach": {
+                                "region": "JP"
+                            }
+                        }
+                    }
+                }
+            ]
+        },
+        "从者规划-从者": {
+            "type": "input",
+            "label": "从者（图鉴编号 / ID / 名称）",
+            "description": "填写图鉴编号（如 2）、6 位从者 ID（如 100100）或名称关键词（如 阿尔托莉雅）。名称匹配到多个从者时会提示改用编号。",
+            "inputs": [
+                {
+                    "name": "servant",
+                    "label": "从者",
+                    "default": "",
+                    "pipeline_type": "string"
+                }
+            ],
+            "pipeline_override": {
+                "从者素材规划-配置": {
+                    "attach": {
+                        "servant": "{servant}"
+                    }
+                }
+            }
+        },
+        "从者规划-灵基再临": {
+            "type": "input",
+            "label": "灵基再临目标",
+            "description": "目标灵基再临阶段 0~4；0 表示不计算再临素材，4 表示计算全部四次再临。",
+            "inputs": [
+                {
+                    "name": "ascension",
+                    "label": "目标阶段（0~4）",
+                    "default": "4",
+                    "pipeline_type": "int",
+                    "verify": "^[0-4]$"
+                }
+            ],
+            "pipeline_override": {
+                "从者素材规划-配置": {
+                    "attach": {
+                        "ascension": "{ascension}"
+                    }
+                }
+            }
+        },
+        "从者规划-技能等级": {
+            "type": "input",
+            "label": "技能目标等级",
+            "description": "三个主动技能的目标等级（1~10）。填 1 个值表示三个技能相同（如 10）；也可填 3 个值用逗号分隔（如 10,10,6）。",
+            "inputs": [
+                {
+                    "name": "skills",
+                    "label": "技能等级",
+                    "default": "10",
+                    "pipeline_type": "string"
+                }
+            ],
+            "pipeline_override": {
+                "从者素材规划-配置": {
+                    "attach": {
+                        "skills": "{skills}"
+                    }
+                }
+            }
+        },
+        "从者规划-追加技能": {
+            "type": "input",
+            "label": "追加技能目标等级",
+            "description": "三个追加技能的目标等级（1~10）。1 表示不强化（默认 1,1,1）；也可填 1 个值或 3 个值如 10,10,1。",
+            "inputs": [
+                {
+                    "name": "append",
+                    "label": "追加技能等级",
+                    "default": "1,1,1",
+                    "pipeline_type": "string"
+                }
+            ],
+            "pipeline_override": {
+                "从者素材规划-配置": {
+                    "attach": {
+                        "append": "{append}"
+                    }
+                }
+            }
+        },
+        "从者规划-刷新策略": {
+            "type": "select",
+            "label": "数据刷新",
+            "description": "自动：优先使用本地缓存（7 天过期）。强制刷新：忽略缓存重新联网获取从者详情。联网失败且存在旧缓存时会回退旧缓存并提示。",
+            "default_case": "auto",
+            "cases": [
+                {
+                    "name": "auto",
+                    "label": "自动（优先缓存）",
+                    "pipeline_override": {
+                        "从者素材规划-配置": {
+                            "attach": {
+                                "refresh": false
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "force",
+                    "label": "强制刷新（忽略缓存）",
+                    "pipeline_override": {
+                        "从者素材规划-配置": {
+                            "attach": {
+                                "refresh": true
+                            }
+                        }
+                    }
+                }
+            ]
+        }
+    }
+}

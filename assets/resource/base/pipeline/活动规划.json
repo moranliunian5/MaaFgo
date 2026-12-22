@@ -1,0 +1,19 @@
+{
+    "活动规划": {
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "event_planner"
+            }
+        },
+        "next": []
+    },
+    "活动规划-配置": {
+        "attach": {
+            "region": "CN",
+            "event": "",
+            "focus": "",
+            "refresh": false
+        }
+    }
+}

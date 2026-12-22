@@ -1,0 +1,16 @@
+{
+    "配置备份": {
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "config_backup"
+            }
+        },
+        "next": []
+    },
+    "配置备份-配置": {
+        "attach": {
+            "operation": "backup"
+        }
+    }
+}

@@ -36,7 +36,7 @@ ANDROID_SCREENCAP_DIR = "log/screencap/"
 ANDROID_OPTION_TYPES = {"select", "switch", "checkbox", "input"}
 IMAGE_SUFFIXES = {".png", ".jpg", ".jpeg", ".webp", ".gif", ".bmp"}
 # MXU 内置任务由桌面客户端执行，安卓端没有对应的 CustomAction。
-REMOVED_TASKS = {"启动bbc", "关闭bbc", "BBC 配置转 Chaldea 本地队伍", "打开编队与战斗编辑器", "__MXU_KILLPROC__"}
+REMOVED_TASKS = {"启动bbc", "关闭bbc", "BBC 配置转 Chaldea 本地队伍", "打开编队与战斗编辑器", "运行报告", "周常任务规划", "配置备份与恢复", "截图识别调试", "活动商店规划", "从者素材规划", "__MXU_KILLPROC__"}
 BILIBILI_ANDROID_LAUNCHERS = {
     "com.bilibili.fatego",
     "com.bilibili.fatego/.EmptyClass",
@@ -334,13 +334,15 @@ def adapt_interface(data: dict, assets: Path) -> dict:
     for preset in data.get("preset", []):
         preset["task"] = [t for t in preset["task"] if t["name"] not in REMOVED_TASKS]
 
-    # The desktop workshop isn't packaged in the APK. Its MXU-only settings
-    # must not leave an unusable password input on Android.
+    # The desktop workshop and MXU notification settings aren't packaged in the
+    # APK. Their MXU-only settings must not leave an unusable password input on
+    # Android.
+    desktop_only_groups = {"AI 组队", "运行通知"}
     groups = data.get("setting", [])
-    team_options = {key for group in groups if group["name"] == "AI 组队" for key in group["option"]}
-    if team_options:
-        data["setting"] = [group for group in groups if group["name"] != "AI 组队"]
-        data["global_option"] = [key for key in data["global_option"] if key not in team_options]
+    desktop_options = {key for group in groups if group["name"] in desktop_only_groups for key in group["option"]}
+    if desktop_options:
+        data["setting"] = [group for group in groups if group["name"] not in desktop_only_groups]
+        data["global_option"] = [key for key in data["global_option"] if key not in desktop_options]
         if not data["setting"]:
             data.pop("setting")
         if not data["global_option"]:

@@ -1,0 +1,96 @@
+{
+    "option": {
+        "周常规划-服务器": {
+            "type": "select",
+            "label": "服务器",
+            "description": "选择要规划的服务器。国服使用随包 CN 数据；日服需要已更新 JP 数据或联网更新成功。",
+            "default_case": "CN",
+            "cases": [
+                {
+                    "name": "CN",
+                    "label": "国服（CN）",
+                    "pipeline_override": {
+                        "周常规划-配置": {
+                            "attach": {
+                                "region": "CN"
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "JP",
+                    "label": "日服（JP）",
+                    "pipeline_override": {
+                        "周常规划-配置": {
+                            "attach": {
+                                "region": "JP"
+                            }
+                        }
+                    }
+                }
+            ]
+        },
+        "周常规划-主线进度": {
+            "type": "input",
+            "label": "主线进度（War ID）",
+            "description": "0 表示不限制；只使用 warId <= 该值的 Free 本。填写当前通关章节对应的 War ID（例如 308），用于避开尚未开放的副本。",
+            "inputs": [
+                {
+                    "name": "progress",
+                    "label": "War ID",
+                    "default": "0",
+                    "pipeline_type": "int",
+                    "verify": "^(?:0|[1-9][0-9]{0,3})$"
+                }
+            ],
+            "pipeline_override": {
+                "周常规划-配置": {
+                    "attach": {
+                        "progress": "{progress}"
+                    }
+                }
+            }
+        },
+        "周常规划-数据更新": {
+            "type": "select",
+            "label": "周常数据更新",
+            "description": "自动：优先使用本地周常数据，缺失或当前日期无对应周常时联网更新（Atlas Academy，可能较慢）。仅使用本地数据：不联网。强制联网更新：先更新周常任务表再规划；写回本地文件失败时仅本次生效。",
+            "default_case": "auto",
+            "cases": [
+                {
+                    "name": "auto",
+                    "label": "自动（数据缺失或过期时联网）",
+                    "pipeline_override": {
+                        "周常规划-配置": {
+                            "attach": {
+                                "data_update": "auto"
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "off",
+                    "label": "仅使用本地数据",
+                    "pipeline_override": {
+                        "周常规划-配置": {
+                            "attach": {
+                                "data_update": "off"
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "force",
+                    "label": "强制联网更新",
+                    "pipeline_override": {
+                        "周常规划-配置": {
+                            "attach": {
+                                "data_update": "force"
+                            }
+                        }
+                    }
+                }
+            ]
+        }
+    }
+}

@@ -1,0 +1,104 @@
+{
+    "option": {
+        "活动规划-服务器": {
+            "type": "select",
+            "label": "服务器",
+            "description": "选择要读取的活动数据区服。国服（CN）的关卡掉落统计缺失时会自动回退使用日服同期数据并在报告中提示。",
+            "default_case": "CN",
+            "cases": [
+                {
+                    "name": "CN",
+                    "label": "国服（CN）",
+                    "pipeline_override": {
+                        "活动规划-配置": {
+                            "attach": {
+                                "region": "CN"
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "JP",
+                    "label": "日服（JP）",
+                    "pipeline_override": {
+                        "活动规划-配置": {
+                            "attach": {
+                                "region": "JP"
+                            }
+                        }
+                    }
+                }
+            ]
+        },
+        "活动规划-活动": {
+            "type": "input",
+            "label": "活动（可留空）",
+            "description": "活动 ID 或名称关键词（如 80580、万圣节）。留空时自动选择当前进行中且带活动兑换商店的活动。可用命令行 python tools/event_planner.py --list-events 查看活动 ID。",
+            "inputs": [
+                {
+                    "name": "event",
+                    "label": "活动 ID / 关键词（可留空）",
+                    "default": "",
+                    "pipeline_type": "string"
+                }
+            ],
+            "pipeline_override": {
+                "活动规划-配置": {
+                    "attach": {
+                        "event": "{event}"
+                    }
+                }
+            }
+        },
+        "活动规划-目标关键词": {
+            "type": "input",
+            "label": "目标素材关键词（可留空）",
+            "description": "只统计商店名称或说明包含这些关键词的条目（如 传承结晶,虚数环）；多个关键词用逗号分隔。留空统计整个活动商店。",
+            "inputs": [
+                {
+                    "name": "focus",
+                    "label": "关键词（可留空）",
+                    "default": "",
+                    "pipeline_type": "string"
+                }
+            ],
+            "pipeline_override": {
+                "活动规划-配置": {
+                    "attach": {
+                        "focus": "{focus}"
+                    }
+                }
+            }
+        },
+        "活动规划-刷新策略": {
+            "type": "select",
+            "label": "数据刷新",
+            "description": "自动：优先使用本地缓存（默认 6~12 小时过期）。强制刷新：忽略缓存重新联网获取活动、掉落与道具名称。联网失败且存在旧缓存时会回退旧缓存并提示。",
+            "default_case": "auto",
+            "cases": [
+                {
+                    "name": "auto",
+                    "label": "自动（优先缓存）",
+                    "pipeline_override": {
+                        "活动规划-配置": {
+                            "attach": {
+                                "refresh": false
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "force",
+                    "label": "强制刷新（忽略缓存）",
+                    "pipeline_override": {
+                        "活动规划-配置": {
+                            "attach": {
+                                "refresh": true
+                            }
+                        }
+                    }
+                }
+            ]
+        }
+    }
+}

@@ -1,0 +1,94 @@
+{
+    "option": {
+        "截图调试-服务器": {
+            "type": "select",
+            "label": "区服资源",
+            "description": "选择加载哪一套资源（base + 区服覆盖层）。调试国服截图选 CN，日服截图选 JP。",
+            "default_case": "cn",
+            "cases": [
+                {
+                    "name": "cn",
+                    "label": "国服（base + cn）",
+                    "pipeline_override": {
+                        "截图调试-配置": {
+                            "attach": {
+                                "region": "cn"
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "jp",
+                    "label": "日服（base + jp）",
+                    "pipeline_override": {
+                        "截图调试-配置": {
+                            "attach": {
+                                "region": "jp"
+                            }
+                        }
+                    }
+                }
+            ]
+        },
+        "截图调试-截图路径": {
+            "type": "input",
+            "label": "截图路径",
+            "description": "截图文件或目录路径（相对项目根目录或绝对路径）；目录会读取其中的图片及证据子目录的 screen.png。多个路径用分号分隔。留空时读取 debug/evidence 下最新失败现场截图。",
+            "inputs": [
+                {
+                    "name": "images",
+                    "label": "截图路径（可留空）",
+                    "default": "",
+                    "pipeline_type": "string"
+                }
+            ],
+            "pipeline_override": {
+                "截图调试-配置": {
+                    "attach": {
+                        "images": "{images}"
+                    }
+                }
+            }
+        },
+        "截图调试-识别节点": {
+            "type": "input",
+            "label": "识别节点",
+            "description": "要调试的节点名，可用 * 通配（例如 4399-* 或 助战选择-界面标题锚点）；多个用逗号或换行分隔。与「管线文件」可同时填写。",
+            "inputs": [
+                {
+                    "name": "nodes",
+                    "label": "节点名（可留空）",
+                    "default": "",
+                    "pipeline_type": "string"
+                }
+            ],
+            "pipeline_override": {
+                "截图调试-配置": {
+                    "attach": {
+                        "nodes": "{nodes}"
+                    }
+                }
+            }
+        },
+        "截图调试-管线文件": {
+            "type": "input",
+            "label": "管线文件",
+            "description": "扫描整份管线中的可调试节点（不带 .json，例如 4399登录弹窗、助战选择）；多个用逗号或换行分隔。至少填写「识别节点」或本项之一。",
+            "inputs": [
+                {
+                    "name": "pipelines",
+                    "label": "管线名（可留空）",
+                    "default": "",
+                    "pipeline_type": "string"
+                }
+            ],
+            "pipeline_override": {
+                "截图调试-配置": {
+                    "attach": {
+                        "pipelines": "{pipelines}"
+                    }
+                }
+            }
+        }
+    }
+}

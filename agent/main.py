@@ -26,6 +26,13 @@ if not IS_ANDROID:
     import chaldea_import_action
     import bbc_to_chaldea_action
     import battle_editor_action
+    import run_observability
+    import run_report_action
+    import weekly_plan_action
+    import config_backup_action
+    import recognition_debug_action
+    import event_planner_action
+    import servant_plan_action
 import box_action
 import expball_action
 import ticket_summon_action

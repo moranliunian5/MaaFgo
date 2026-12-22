@@ -70,23 +70,10 @@ def _parse_mission(data: dict) -> Mission:
     )
 
 
-def get_current_missions(region: str = "CN", target_date: Optional[date] = None) -> list[Mission]:
-    """
-    获取当前周的周常任务。
-
-    从本地时间表按日期匹配。如果找不到当前周的数据，返回空列表。
-
-    Args:
-        region: 服务器区域
-        target_date: 目标日期，默认为今天
-
-    Returns:
-        当前周的任务列表
-    """
+def select_missions(schedule: list[dict], target_date: Optional[date] = None) -> list[Mission]:
+    """从已加载的周常时间表里选出目标日期对应的有效任务。"""
     if target_date is None:
         target_date = date.today()
-
-    schedule = load_master_missions_schedule(region)
 
     # 收集所有匹配当前日期的条目
     matched_entries = []
@@ -122,6 +109,39 @@ def get_current_missions(region: str = "CN", target_date: Optional[date] = None)
     valid_missions = [m for m in missions if m.is_valid]
     logger.info(f"匹配到 {len(valid_missions)} 条有效任务")
     return valid_missions
+
+
+def get_schedule_data_range(schedule: list[dict]) -> tuple[Optional[str], Optional[str]]:
+    """返回周常条目（100xxx，非常驻）的最早开始与最晚结束日期。"""
+    starts, ends = [], []
+    for entry in schedule:
+        entry_id = entry.get("id", 0)
+        if not 100000 <= entry_id < 200000:
+            continue
+        started = entry.get("startedAt", "")
+        ended = entry.get("endedAt", "")
+        if started and started < "2030-01-01":
+            starts.append(started)
+        if ended and ended < "2030-01-01":
+            ends.append(ended)
+    return (min(starts) if starts else None, max(ends) if ends else None)
+
+
+def get_current_missions(region: str = "CN", target_date: Optional[date] = None) -> list[Mission]:
+    """
+    获取当前周的周常任务。
+
+    从本地时间表按日期匹配。如果找不到当前周的数据，返回空列表。
+
+    Args:
+        region: 服务器区域
+        target_date: 目标日期，默认为今天
+
+    Returns:
+        当前周的任务列表
+    """
+    schedule = load_master_missions_schedule(region)
+    return select_missions(schedule, target_date)
 
 
 def get_free_quests(region: str = "CN", max_war_id: int = 0) -> list[QuestPhase]:

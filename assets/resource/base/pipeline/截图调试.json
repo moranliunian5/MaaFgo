@@ -1,0 +1,19 @@
+{
+    "截图调试": {
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "recognition_debug"
+            }
+        },
+        "next": []
+    },
+    "截图调试-配置": {
+        "attach": {
+            "region": "cn",
+            "images": "",
+            "nodes": "",
+            "pipelines": ""
+        }
+    }
+}

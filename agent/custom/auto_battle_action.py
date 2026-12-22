@@ -27,6 +27,7 @@ from maa.event_sink import NotificationType
 from maa.tasker import TaskerEventSink
 
 import mfaalog
+import run_observer
 from battle.core.decider import RuleDecider
 from battle.core.advanced_strategy import (ADVANCED_STRATEGY_FIELD,
                                           advanced_strategy_to_param,
@@ -332,7 +333,25 @@ class AutoBattleAction(CustomAction):
         if result.ok and result.reason == "victory":
             inspect_victory_settlement(context, result, controller)
 
-        # TODO(save_evidence)：失败时保存截图/状态证据
+        if run_observer.is_pc():
+            try:
+                evidence_dir = None
+                if not result.ok and not context.tasker.stopping:
+                    evidence_dir = run_observer.save_failure_evidence(
+                        run_observer.project_root(), context, result,
+                        node_name=node_name, param=param, profile=profile, plan=plan,
+                    )
+                    if evidence_dir is not None:
+                        mfaalog.warning(f"[自动战斗] 失败现场已保存：{evidence_dir}")
+                import run_observability
+
+                run_observability.record_battle_result(
+                    context, result, profile=profile, plan=plan,
+                    evidence=str(evidence_dir) if evidence_dir is not None else "",
+                )
+            except Exception as exc:
+                mfaalog.warning(f"[自动战斗] 记录运行结果或保存失败现场失败：{exc}")
+
         return CustomAction.RunResult(success=result.ok)
 
 

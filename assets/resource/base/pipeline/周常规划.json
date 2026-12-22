@@ -1,0 +1,18 @@
+{
+    "周常规划": {
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "weekly_plan"
+            }
+        },
+        "next": []
+    },
+    "周常规划-配置": {
+        "attach": {
+            "region": "CN",
+            "progress": 0,
+            "data_update": "auto"
+        }
+    }
+}

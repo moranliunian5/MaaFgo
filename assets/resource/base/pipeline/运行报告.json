@@ -1,0 +1,11 @@
+{
+    "运行报告": {
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "open_run_report"
+            }
+        },
+        "next": []
+    }
+}

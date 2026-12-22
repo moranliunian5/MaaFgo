@@ -1,0 +1,50 @@
+{
+    "option": {
+        "运行通知-启用": {
+            "type": "switch",
+            "label": "启用运行通知",
+            "description": "任务失败或手动停止时发送通知；成功完成是否通知由“发送时机”决定。需要填写 Webhook 地址。",
+            "default_case": "No",
+            "cases": [
+                {
+                    "name": "No",
+                    "label": "关闭"
+                },
+                {
+                    "name": "Yes",
+                    "label": "开启"
+                }
+            ]
+        },
+        "运行通知-Webhook地址": {
+            "type": "input",
+            "label": "Webhook 地址",
+            "description": "支持企业微信、钉钉、飞书机器人 Webhook，以及接收 JSON 的通用 Webhook。地址中的密钥只保存在本机 MXU 配置中，不写入日志或运行历史。",
+            "inputs": [
+                {
+                    "name": "url",
+                    "label": "地址",
+                    "password": true,
+                    "default": "",
+                    "pipeline_type": "string"
+                }
+            ]
+        },
+        "运行通知-发送时机": {
+            "type": "select",
+            "label": "发送时机",
+            "description": "失败与手动停止始终通知；选择“完成与失败都通知”后，任务成功完成也会发送。连续战斗只在任务结束时发送一次。",
+            "default_case": "failures",
+            "cases": [
+                {
+                    "name": "failures",
+                    "label": "仅失败/停止"
+                },
+                {
+                    "name": "all",
+                    "label": "完成与失败都通知"
+                }
+            ]
+        }
+    }
+}

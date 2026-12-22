@@ -71,7 +71,10 @@
     "大模型-接口地址",
     "大模型-API 密钥",
     "大模型-模型",
-    "大模型-组队思考强度"
+    "大模型-组队思考强度",
+    "运行通知-启用",
+    "运行通知-Webhook地址",
+    "运行通知-发送时机"
   ],
   "setting": [
     {
@@ -81,6 +84,14 @@
         "大模型-API 密钥",
         "大模型-模型",
         "大模型-组队思考强度"
+      ]
+    },
+    {
+      "name": "运行通知",
+      "option": [
+        "运行通知-启用",
+        "运行通知-Webhook地址",
+        "运行通知-发送时机"
       ]
     }
   ],
@@ -239,7 +250,19 @@
     "options/Chaldea导入手动输入.json",
     "options/Chaldea羁绊补齐.json",
     "options/当前编队羁绊补齐.json",
-    "options/构建个人从者礼装库.json"
+    "options/构建个人从者礼装库.json",
+    "options/运行通知.json",
+    "tasks/运行报告.json",
+    "options/周常规划.json",
+    "tasks/周常规划.json",
+    "options/配置备份.json",
+    "tasks/配置备份.json",
+    "options/截图调试.json",
+    "tasks/截图调试.json",
+    "options/活动商店规划.json",
+    "tasks/活动商店规划.json",
+    "options/从者素材规划.json",
+    "tasks/从者素材规划.json"
   ],
   "agent": {
     "child_exec": "python",
